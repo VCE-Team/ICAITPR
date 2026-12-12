@@ -5,39 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keynote Speakers - ICAITPR 2025</title>
-    <meta charset="utf-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta name="description" content="Keynote speakers of ICAITPR 2025">
 
-    <title>register</title>
-    <meta content="" name="description">
-    <meta content="" name="keywords">
-
-    <!-- carousel css -->
     <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
+
+    <!-- Vendor CSS -->
     <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css">
     <link rel="stylesheet" href="assets/css/carousel.css">
-
-    <!-- footer files -->
-
-    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.0.8/css/all.css">
-
-    <!-- Vendor CSS Files -->
-
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
     <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
     <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
     <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
     <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-    <!-- Template Main CSS File -->
+    <!-- Template CSS -->
     <link href="assets/css/style.css" rel="stylesheet">
     <link href="assets/css/main.css" rel="stylesheet">
-    <!-- Google Fonts -->
-    <!-- <style>
-        @import url('https://fonts.googleapis.com/css2?family=Merienda:wght@500&family=Merriweather:wght@300&display=swap');
-    </style> -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css" />
 
     <style>
         :root {
@@ -46,28 +31,30 @@
             --accent-color: #4299e1;
             --text-color: #2d3748;
             --light-bg: #f7fafc;
-            --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            --border-color: #e2e8f0;
+            --card-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
         }
 
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             color: var(--text-color);
             background: linear-gradient(135deg, #f6f6f8 0%, #f0f2f5 100%);
-            line-height: 1.4;
+            line-height: 1.5;
         }
 
-        .stupid-spacing {
-            margin-top: 5rem !important;
+        /* Space below the fixed header */
+        .speakers-section {
+            padding: 130px 0 60px;
         }
 
         .section-title {
             position: relative;
-            padding-bottom: 10px;
-            font-size: 1.8rem !important;
-            margin-bottom: 1rem !important;
+            padding-bottom: 12px;
+            margin-bottom: 2.5rem;
+            font-size: 1.9rem;
+            font-weight: 600;
             color: var(--primary-color);
             text-align: center;
-            font-weight: 600;
         }
 
         .section-title::after {
@@ -82,132 +69,148 @@
             border-radius: 2px;
         }
 
+        /* ---------- Card (equal height, flex column) ---------- */
         .speaker-card {
-            background: white;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: #fff;
+            border: 1px solid var(--border-color);
             border-radius: 1rem;
-            overflow: hidden;
             box-shadow: var(--card-shadow);
-            transition: all 0.3s ease;
-            margin-bottom: 1rem;
-            font-size: 0.9rem;
-            border: 1px solid rgba(0,0,0,0.05);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
 
         .speaker-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
         }
 
+        /* Photo band: same size for every speaker */
         .speaker-image {
-            position: relative;
-            height: 200px !important;
-            background: white;
-            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem 1rem 1rem;
+            background: linear-gradient(180deg, #eaf2fb 0%, #fff 100%);
         }
 
         .speaker-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain !important;
-            padding: 20px;
-            transition: all 0.3s ease;
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            object-position: top center;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 12px rgba(26, 54, 93, 0.2);
+            background: #fff;
         }
 
         .speaker-info {
-            padding: 1rem !important;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 1rem 1.25rem 1.25rem;
         }
 
         .speaker-name {
-            color: var(--primary-color);
-            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
             font-weight: 700;
-            margin-bottom: 0.5rem;
             line-height: 1.3;
+            text-align: center;
+            color: var(--primary-color);
         }
 
-        .speaker-title, .speaker-subtitle {
+        /* Fixed minimum height keeps the sections below aligned across cards */
+        .speaker-role {
+            min-height: 6.5rem;
+            margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+            text-align: center;
             color: var(--secondary-color);
-            font-size: 0.9rem;
-            font-weight: 500;
-            margin-bottom: 0.25rem;
         }
 
-        .speaker-subtitle {
+        .speaker-role .speaker-subtitle {
+            display: block;
             color: var(--text-color);
-            opacity: 0.8;
+            opacity: 0.85;
         }
 
-        .speaker-topic {
-            background: var(--light-bg);
-            padding: 0.75rem;
-            border-radius: 0.75rem;
-            margin: 0.75rem 0;
-            border: 1px solid rgba(0,0,0,0.05);
-        }
-
-        .abstract-section {
-            margin-top: 1rem;
-            padding: 0.75rem;
-            background: rgba(66, 153, 225, 0.05);
-            border-radius: 0.75rem;
-            border-left: 4px solid var(--accent-color);
-        }
-
-        .achievements{
-            padding-top: 0.75rem;
-        }
-
-        .achievement-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            margin-bottom: 0.5rem;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .achievement-item:hover {
-            background: var(--light-bg);
-        }
-
-        .achievement-item i {
-            color: var(--accent-color);
-            font-size: 1.1rem;
-            margin-top: 0.25rem;
-        }
-
-        .contact-info {
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid rgba(0,0,0,0.1);
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 0.5rem;
-            color: var(--text-color);
-        }
-
-        .expand-btn {
-            color: var(--accent-color);
-            background: none;
-            border: none;
-            padding: 0.5rem 0;
-            font-size: 0.9rem;
-            cursor: pointer;
+        .info-block h4 {
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            margin-bottom: 0.4rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .info-block h4 i {
+            color: var(--accent-color);
+        }
+
+        .info-block p,
+        .info-block .abstract-content {
+            margin: 0;
+            font-size: 0.85rem;
+            text-align: justify;
+        }
+
+        .speaker-topic {
+            min-height: 9.5rem;
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background: var(--light-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+        }
+
+        .abstract-section {
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background: rgba(66, 153, 225, 0.06);
+            border-left: 4px solid var(--accent-color);
+            border-radius: 0.75rem;
+        }
+
+        /* Pushes the toggle button to the bottom of every card */
+        .card-spacer {
+            flex: 1;
+        }
+
+        .expand-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+            margin-top: 0.5rem;
+            padding: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--accent-color);
+            background: none;
+            border: 1px solid var(--accent-color);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .expand-btn:hover,
+        .expand-btn:focus-visible {
+            color: #fff;
+            background: var(--accent-color);
         }
 
         .full-profile {
             display: none;
-            padding-top: 1rem;
             margin-top: 1rem;
-            border-top: 1px solid rgba(0,0,0,0.1);
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
         }
 
         .full-profile.show {
@@ -215,47 +218,108 @@
             animation: fadeIn 0.3s ease;
         }
 
+        .full-profile p {
+            margin-bottom: 0.75rem;
+            text-align: justify;
+        }
+
+        .achievements {
+            margin-top: 1rem;
+        }
+
+        .achievements h4 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .achievements h4 i {
+            color: var(--accent-color);
+        }
+
+        .achievement-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.25rem;
+            padding: 0.4rem 0.5rem;
+            border-radius: 0.5rem;
+            transition: background 0.2s ease;
+        }
+
+        .achievement-item:hover {
+            background: var(--light-bg);
+        }
+
+        .achievement-item i {
+            flex: 0 0 1.1rem;
+            margin-top: 0.2rem;
+            text-align: center;
+            color: var(--accent-color);
+        }
+
+        .contact-info {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-item i {
+            flex: 0 0 1.1rem;
+            margin-top: 0.2rem;
+            text-align: center;
+            color: var(--accent-color);
+        }
+
+        .contact-item a {
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent-color);
+        }
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(-10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(-8px); }
+            to   { opacity: 1; transform: translateY(0); }
         }
 
-        .g-4 {
-            --bs-gutter-x: 1rem;
-            --bs-gutter-y: 1rem;
+        @media (prefers-reduced-motion: reduce) {
+            .speaker-card,
+            .full-profile.show { transition: none; animation: none; }
         }
 
-        .mb-3 {
-            margin-bottom: 1rem !important;
-        }
-
-        @media (max-width: 768px) {
-            .speaker-image {
-                height: 180px !important;
-            }
-            
-            .speaker-info {
-                padding: 0.75rem !important;
-            }
-            
-            .speaker-name {
-                font-size: 1.2rem;
-            }
+        @media (max-width: 991px) {
+            .speakers-section { padding-top: 110px; }
+            .speaker-role,
+            .speaker-topic { min-height: 0; }
         }
     </style>
 </head>
 
 <body>
+    <!-- ========== HEADER ========== -->
     <header id="header">
         <div class="container d-flex align-items-center justify-content-between">
 
-            <div class="logo" class="me-auto">
+            <div class="logo me-auto">
                 <a href="index.html">
-                    <img src="assets/img/sponsors/newlogo-vardhaman.jpeg" alt="" height="70">
-
+                    <img src="assets/img/sponsors/newlogo-vardhaman.jpeg" alt="Vardhaman College" height="70">
                 </a>&nbsp;&nbsp;&nbsp;&nbsp;
                 <a href="index.html">
-                    <img src="./assets/img/logo.png" alt="" height="70">
+                    <img src="./assets/img/logo.png" alt="ICAITPR" height="70">
                 </a>
             </div>
 
@@ -263,559 +327,323 @@
                 <ul>
                     <li><a class="nav-link nav-link-ltr scrollto active" href="index.html#hero">Home</a></li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdownAbout" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             About
                         </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownAbout">
                             <li><a class="dropdown-item" href="index.html#about-icaitpr">About ICAITPR</a></li>
-                            <!--<li><a class="dropdown-item" href="index.html#about">About IEEE Hyderabad Section</a></li>-->
                             <li><a class="dropdown-item" href="about_college.html">About College</a></li>
                             <li><a class="dropdown-item" href="icaitpr24.html">About ICAITPR-2024</a></li>
                             <li><a class="dropdown-item" href="icaitpr22.html">About ICAITPR-2022</a></li>
                         </ul>
                     </li>
                     <li><a class="nav-link nav-link-ltr scrollto" href="commitees.html">Committee</a></li>
-                    <!-- <li><a class="nav-link nav-link-ltr scrollto" href="#portfolio">Program</a></li> -->
 
                     <li class="nav-item dropdown">
-                        <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                        <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdownCfp" role="button"
                             data-bs-toggle="dropdown" aria-expanded="false">
                             Call For Papers
                         </a>
-                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownCfp">
                             <li><a class="dropdown-item" href="call_for_papers.html">Call for papers</a></li>
                             <li><a class="dropdown-item"
                                     href="https://forms.office.com/pages/responsepage.aspx?id=ngJKCDUUvECCAYfsGyUfs5H1W4Mk1VxFun_M18T4WfNUQ1oxSjJMRkNUR0ZQNEFKVFJUVlVYR0NTNy4u&route=shorturl">Call
                                     for reviewers</a></li>
-
                             <li><a class="dropdown-item" href="conference_schedule.html">Conference Schedule</a></li>
                             <li><a class="dropdown-item" href="index.html#services">List of Tracks</a></li>
-                            <li><a class="dropdown-item" href="instructionpage.html">Authors Guidelines
-                                </a></li>
+                            <li><a class="dropdown-item" href="instructionpage.html">Authors Guidelines</a></li>
                             <li><a class="dropdown-item" href="construct.html">Workshops</a></li>
-
                         </ul>
                     </li>
                     <li><a class="nav-link nav-link-ltr scrollto" href="construct.html">Speakers</a></li>
-                    <li><a class="nav-link nav-link-ltr scrollto" href="sponsers_and_patners.html">Sponsors and
-                            partners</a></li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="sponsers_and_patners.html">Sponsors and partners</a></li>
                     <li><a class="nav-link nav-link-ltr" href="brochure.html">Brochure</a></li>
                     <li><a class="nav-link nav-link-ltr scrollto" href="register.html">Registration</a></li>
                     <li><a class="nav-link nav-link-ltr scrollto" href="index.html#dates">Important Dates</a></li>
                     <li><a class="nav-link nav-link-ltr scrollto" href="index.html#contact">Contact</a></li>
-
                 </ul>
                 <i class="bi bi-list mobile-nav-toggle"></i>
-            </nav><!-- .navbar -->
+            </nav>
 
         </div>
     </header>
-    <footer class="text-center py-12">
-        <p>&copy; 2025 ICAITPR. All Rights Reserved.</p>
+
+    <!-- ========== KEYNOTE SPEAKERS ========== -->
+    <main class="speakers-section">
+        <div class="container">
+            <h2 class="section-title">Keynote Speakers</h2>
+
+            <!-- 4 cards in a row on large screens, 2 on tablets, 1 on phones -->
+            <div class="row g-4">
+
+                <!-- ===== Speaker 1: Prof. Dr. Vridhagiri Ganeshan ===== -->
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="speaker-card">
+                        <div class="speaker-image">
+                            <img src="assets/Speaker -1 .jpeg" alt="Prof. Dr. Vridhagiri Ganeshan">
+                        </div>
+
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Prof. Dr. Vridhagiri Ganeshan</h3>
+
+                            <div class="speaker-role">
+                                Emeritus Professor of German, IIS University, Jaipur, India
+                                <span class="speaker-subtitle">Former Professor of German &amp; Vice-Chancellor, CIEFL, Hyderabad, India</span>
+                                <span class="speaker-subtitle">Based in Atlanta, USA</span>
+                            </div>
+
+                            <div class="info-block speaker-topic">
+                                <h4><i class="fas fa-chalkboard-teacher"></i> Keynote Topic</h4>
+                                <p>Beyond Translation: Cultural Intelligence, Human Judgment and Responsibility in the Age of AI</p>
+                            </div>
+
+                            <div class="info-block abstract-section">
+                                <h4><i class="fas fa-file-alt"></i> Profile</h4>
+                                <div class="abstract-content">
+                                    Prof. Dr. Vridhagiri Ganeshan is an Emeritus Professor of German with over three decades of experience in university teaching, research, curriculum development and academic leadership. He served as Professor of German and Vice-Chancellor of the Central Institute of English and Foreign Languages (CIEFL), Hyderabad, and taught at reputed institutions in the United States, including Emory University, Georgia State University and Georgia Institute of Technology.
+                                </div>
+                            </div>
+
+                            <div class="card-spacer"></div>
+                            <button class="expand-btn" type="button" aria-expanded="false">
+                                <span class="btn-label">Read more</span> <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="full-profile">
+                                <p>His expertise encompasses German language, literature and culture, foreign language teaching methodologies, intercultural communication, higher education, academic leadership, student success and career development.</p>
+                                <p>He also delivers lectures on Indian civilization, Hindu philosophy, world religions and social change in India.</p>
+                                <p>A recipient of prestigious DAAD, Konrad-Adenauer and Humboldt fellowships, he was honoured with the Jakob-und-Wilhelm-Grimm-Preis in 1990.</p>
+                                <p>Based in Atlanta, USA, he regularly visits India for academic collaborations and educational initiatives. His sessions are available in German, English, Hindi and Tamil.</p>
+
+                                <div class="achievements">
+                                    <h4><i class="fas fa-award"></i> Professional Background</h4>
+                                    <div class="achievement-item"><i class="fas fa-briefcase"></i><div>Emeritus Professor, IIS University, Jaipur, India (2019–2023)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-university"></i><div>Professor of German (1975–2007) and Vice-Chancellor (1996–1997 and 2004–2005), CIEFL, Hyderabad</div></div>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>Visiting Professor, Emory University, Atlanta, USA (2008–2009, 2010–2011)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-chalkboard-teacher"></i><div>Visiting Lecturer, Georgia State University, Atlanta, USA (2009–2010, 2011–2013)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-university"></i><div>Adjunct Lecturer, Georgia Institute of Technology, Atlanta, USA (2012–2013)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-language"></i><div>German Teacher, Goethe-Zentrum Atlanta, USA (2008–2013)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-user-tie"></i><div>Academic Advisor, Roseland Academy, USA and Roseland English Medium High School, Jalgaon, India</div></div>
+                                </div>
+
+                                <div class="achievements">
+                                    <h4><i class="fas fa-medal"></i> Distinguished Recognition</h4>
+                                    <div class="achievement-item"><i class="fas fa-award"></i><div>Jakob-und-Wilhelm-Grimm-Preis of the German Democratic Republic (1990)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-certificate"></i><div>Alexander von Humboldt Foundation Fellowship (1987–1988 and 1994–1995)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-certificate"></i><div>Konrad-Adenauer Foundation Fellowship (1972–1975)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-certificate"></i><div>German Academic Exchange Service (DAAD) Fellowship (1967–1972)</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Speaker 2: Dr. Vijender Busi Reddy ===== -->
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="speaker-card">
+                        <div class="speaker-image">
+                            <img src="assets/img/keynote4.jpg" alt="Dr. Vijender Busi Reddy">
+                        </div>
+
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Vijender Busi Reddy</h3>
+
+                            <div class="speaker-role">Scientist, ISRO</div>
+
+                            <div class="info-block speaker-topic">
+                                <h4><i class="fas fa-chalkboard-teacher"></i> Research Focus</h4>
+                                <p>Deep Learning Applications in Remote Sensing</p>
+                            </div>
+
+                            <div class="info-block abstract-section">
+                                <h4><i class="fas fa-file-alt"></i> Profile</h4>
+                                <div class="abstract-content">
+                                    Dr. Vijender Busi Reddy is a scientist at ISRO, specializing in deep learning applications for remote sensing images and security in wireless networks.
+                                </div>
+                            </div>
+
+                            <div class="card-spacer"></div>
+                            <button class="expand-btn" type="button" aria-expanded="false">
+                                <span class="btn-label">Read more</span> <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="full-profile">
+                                <p>His work focuses on developing real-time object detection methods in remote sensing images and trust-based security models for Ad-Hoc wireless networks and IoT. He has made significant contributions to the field through his research and publications in prestigious journals and conferences, including IEEE and Inderscience. His expertise spans across artificial intelligence, network security, and Internet of Things, and he regularly shares his knowledge through lectures on security, AI, privacy, and IoT to trainees and faculty.</p>
+
+                                <div class="achievements">
+                                    <h4><i class="fas fa-award"></i> Professional Background</h4>
+                                    <div class="achievement-item"><i class="fas fa-briefcase"></i><div>Scientist at ISRO since 2008</div></div>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>Ph.D. in Computer Science from University of Hyderabad (2018)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>M.Tech from IIT Roorkee (2006)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-award"></i><div>IEEE Senior Member</div></div>
+                                    <div class="achievement-item"><i class="fas fa-trophy"></i><div>Best Project Achievement Award, ISRO (2009)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-users"></i><div>Life Member of Astronomical Society of India (ASI)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-history"></i><div>Former Research Engineer at HP R&amp;D Labs, Bangalore</div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Speaker 3: Dr. Salman Abdul Moiz ===== -->
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="speaker-card">
+                        <div class="speaker-image">
+                            <img src="assets/Speaker -3.jpeg" alt="Dr. Salman Abdul Moiz">
+                        </div>
+
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Salman Abdul Moiz</h3>
+
+                            <div class="speaker-role">
+                                Professor
+                                <span class="speaker-subtitle">School of Computer &amp; Information Sciences (SCIS), University of Hyderabad, Hyderabad, India</span>
+                            </div>
+
+                            <div class="info-block speaker-topic">
+                                <h4><i class="fas fa-chalkboard-teacher"></i> Research Focus</h4>
+                                <p>Artificial Intelligence, Software Engineering, Machine Learning, Data Science, Information Security, Blockchain, Smart Learning Environments, Mobile Computing, and Digital Education Technologies.</p>
+                            </div>
+
+                            <div class="info-block abstract-section">
+                                <h4><i class="fas fa-file-alt"></i> Profile</h4>
+                                <div class="abstract-content">
+                                    Dr. Salman Abdul Moiz is a distinguished academician, researcher, and technology leader with over 27 years of experience in teaching, research, and academic administration. He is currently serving as Professor, School of Computer &amp; Information Sciences (SCIS), University of Hyderabad, and Director, Centre for Digital Learning, Training and Resources (CDLTR).
+                                </div>
+                            </div>
+
+                            <div class="card-spacer"></div>
+                            <button class="expand-btn" type="button" aria-expanded="false">
+                                <span class="btn-label">Read more</span> <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="full-profile">
+                                <p>His research contributions span Software Engineering, Artificial Intelligence, Data Analytics, Information Security, Blockchain-enabled Systems, and Smart Learning Environments.</p>
+                                <p>He has successfully guided multiple Ph.D. scholars and actively contributes to curriculum development, academic governance, innovation ecosystems, and industry-academia collaborations.</p>
+                                <p>He also serves as President of the Internet Society of India, Hyderabad Chapter, and is a Senior Member of IEEE and ACM. He is a Fellow of the Institution of Electronics and Telecommunication Engineers (FIETE).</p>
+                                <p>His contributions to research and education have been recognized through several prestigious national and international awards.</p>
+
+                                <div class="achievements">
+                                    <h4><i class="fas fa-award"></i> Distinguished Recognition</h4>
+                                    <div class="achievement-item"><i class="fas fa-user-tie"></i><div>Director, Centre for Digital Learning, Training and Resources (CDLTR), University of Hyderabad</div></div>
+                                    <div class="achievement-item"><i class="fas fa-university"></i><div>Professor, School of Computer &amp; Information Sciences, University of Hyderabad</div></div>
+                                    <div class="achievement-item"><i class="fas fa-users"></i><div>President, Internet Society of India, Hyderabad Chapter</div></div>
+                                    <div class="achievement-item"><i class="fas fa-star"></i><div>Senior Member, IEEE</div></div>
+                                    <div class="achievement-item"><i class="fas fa-star"></i><div>Senior Member, ACM</div></div>
+                                    <div class="achievement-item"><i class="fas fa-medal"></i><div>Fellow, Institution of Electronics and Telecommunication Engineers (FIETE)</div></div>
+                                    <div class="achievement-item"><i class="fas fa-trophy"></i><div>National Award for Excellence in Education 2025</div></div>
+                                    <div class="achievement-item"><i class="fas fa-award"></i><div>Global Top-50 Academician Award 2023</div></div>
+                                    <div class="achievement-item"><i class="fas fa-medal"></i><div>Outstanding Scientist Award 2022</div></div>
+                                    <div class="achievement-item"><i class="fas fa-lightbulb"></i><div>Holder of a Blockchain-related Australian Patent in Smart Learning Technologies</div></div>
+                                    <div class="achievement-item"><i class="fas fa-book"></i><div>Published 80+ research papers, book chapters, and conference articles in reputed international journals and conferences</div></div>
+                                    <div class="achievement-item"><i class="fas fa-chalkboard-teacher"></i><div>Reviewer, editor, keynote speaker, and resource person for national and international conferences, FDPs, and academic initiatives</div></div>
+                                </div>
+
+                                <div class="achievements">
+                                    <h4><i class="fas fa-graduation-cap"></i> Academic Credentials</h4>
+                                    <div class="achievement-item"><i class="fas fa-user-graduate"></i><div>Ph.D. in Computer Science &amp; Engineering, Osmania University</div></div>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>M.Tech. in Computer Science &amp; Engineering, Osmania University</div></div>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>M.Phil. in Computer Science, Madurai Kamaraj University</div></div>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>MCA, Osmania University</div></div>
+                                </div>
+
+                                <div class="contact-info">
+                                    <div class="contact-item"><i class="fas fa-envelope"></i><span><a href="mailto:salman@uohyd.ac.in">salman@uohyd.ac.in</a></span></div>
+                                    <div class="contact-item"><i class="fas fa-phone"></i><span><a href="tel:+919885049992">+91 98850 49992</a></span></div>
+                                    <div class="contact-item"><i class="fas fa-building"></i><span>School of Computer &amp; Information Sciences, University of Hyderabad, Hyderabad, Telangana, India</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== Speaker 4: Dr. Pawan Lingras ===== -->
+                <div class="col-12 col-md-6 col-xl-3">
+                    <div class="speaker-card">
+                        <div class="speaker-image">
+                            <img src="assets/img/keynote5.png" alt="Dr. Pawan Lingras">
+                        </div>
+
+                        <div class="speaker-info">
+                            <h3 class="speaker-name">Dr. Pawan Lingras</h3>
+
+                            <div class="speaker-role">
+                                Professor, Department of Mathematics and Computing Science
+                                <span class="speaker-subtitle">Saint Mary's University, Halifax, Nova Scotia, Canada</span>
+                                <span class="speaker-subtitle">Director, Master of Science in Computing and Data Analytics Program</span>
+                            </div>
+
+                            <div class="info-block speaker-topic">
+                                <h4><i class="fas fa-microscope"></i> Research Areas</h4>
+                                <p>Data Mining, Artificial Intelligence, Machine Learning, Big Data, Wearable Technology, Image Processing, Intelligent Transportation Systems, Evolutionary Algorithms</p>
+                            </div>
+
+                            <div class="info-block abstract-section">
+                                <h4><i class="fas fa-file-alt"></i> Profile</h4>
+                                <div class="abstract-content">
+                                    Dr. Pawan Lingras is a distinguished academic with extensive experience in computing science and data analytics. His research and teaching have significantly impacted the field of computer science and data analytics, earning him multiple prestigious awards and grants.
+                                </div>
+                            </div>
+
+                            <div class="card-spacer"></div>
+                            <button class="expand-btn" type="button" aria-expanded="false">
+                                <span class="btn-label">Read more</span> <i class="fas fa-chevron-down"></i>
+                            </button>
+
+                            <div class="full-profile">
+                                <p>Dr. Lingras completed his Bachelor of Technology in Civil Engineering from IIT Bombay and pursued his graduate studies, including a Ph.D. in Computer Science, at the University of Regina, Saskatchewan, Canada. His academic career has been marked by significant achievements in research and teaching excellence.</p>
+                                <p>As a prolific researcher, he has authored over 210 research papers in international journals and conferences, co-authored three textbooks, and co-edited multiple volumes of research papers. His research has been consistently supported by the Natural Sciences and Engineering Research Council (NSERC) Discovery Grant for 30 years, along with various other funding programs.</p>
+                                <p>His international impact is evidenced by his roles as a visiting professor at Munich University of Applied Sciences and IIT Gandhinagar, and as a research supervisor at Institut Supérieur de Gestion de Tunis. He has delivered more than 45 invited talks at institutions worldwide, fostering international collaborations across the USA, UK, Hong Kong, China, and Tunisia.</p>
+                                <p>Dr. Lingras's dedication to teaching has been recognized through multiple awards, including the President's Award for Excellence in Research, the Father William A. Stewart, S.J., Medal for Excellence in Teaching, and the Faculty of Science Teaching Excellence Award.</p>
+
+                                <div class="achievements">
+                                    <h4><i class="fas fa-award"></i> Professional Excellence</h4>
+                                    <div class="achievement-item"><i class="fas fa-graduation-cap"></i><div>Ph.D. in Computer Science, University of Regina</div></div>
+                                    <div class="achievement-item"><i class="fas fa-book"></i><div>Author of 210+ Research Papers and 3 Textbooks</div></div>
+                                    <div class="achievement-item"><i class="fas fa-dollar-sign"></i><div>Secured $3.5M+ in Research Grants</div></div>
+                                    <div class="achievement-item"><i class="fas fa-trophy"></i><div>Multiple Teaching Excellence Awards</div></div>
+                                    <div class="achievement-item"><i class="fas fa-chalkboard-teacher"></i><div>45+ Invited Talks Worldwide</div></div>
+                                    <div class="achievement-item"><i class="fas fa-globe"></i><div>Extensive International Academic Collaborations</div></div>
+                                </div>
+
+                                <div class="contact-info">
+                                    <div class="contact-item"><i class="fas fa-building"></i><span>Department of Mathematics and Computing Science, Saint Mary's University</span></div>
+                                    <div class="contact-item"><i class="fas fa-map-marker-alt"></i><span>Halifax, Nova Scotia, Canada</span></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /row -->
+        </div><!-- /container -->
+    </main>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="text-center py-4">
+        <p class="mb-0">&copy; 2025 ICAITPR. All Rights Reserved.</p>
     </footer>
-    <div class="stupid-spacing"></div>
-        
-        <h2 class="section-title">Keynote Speakers</h2>
-        <div class="row g-4">
-           
-<!-- Prof. Dr. Vridhagiri Ganeshan -->
-<div class="col-lg-4">
-    <div class="speaker-card">
-        <div class="speaker-image" style="height: 250px;">
-            <img src="assets/Speaker -1 .jpeg" alt="Prof. Dr. Vridhagiri Ganeshan">
-        </div>
 
-        <div class="speaker-info">
-            <h2 class="speaker-name">Prof. Dr. Vridhagiri Ganeshan</h2>
+    <!-- ========== SCRIPTS ========== -->
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // Read more / Read less toggle (each button controls the .full-profile in its own card)
+        document.querySelectorAll('.expand-btn').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var fullProfile = btn.closest('.speaker-info').querySelector('.full-profile');
+                var icon = btn.querySelector('i');
+                var label = btn.querySelector('.btn-label');
+                var isOpen = fullProfile.classList.toggle('show');
 
-            <div class="speaker-title">
-                Emeritus Professor of German, IIS University, Jaipur, India
-                <br>
-                Former Professor of German & Vice-Chancellor, CIEFL, Hyderabad, India
-                <br>
-                Based in Atlanta, USA
-            </div>
-
-            <div class="speaker-topic">
-                <h4><i class="fas fa-chalkboard-teacher"></i> Keynote Topic</h4>
-                <p>Beyond Translation: Cultural Intelligence, Human Judgment and Responsibility in the Age of AI</p>
-            </div>
-
-            <div class="abstract-section">
-                <h4><i class="fas fa-file-alt"></i> Profile</h4>
-
-                <div class="abstract-content">
-                    Prof. Dr. Vridhagiri Ganeshan is an Emeritus Professor of German with over three decades of experience in university teaching, research, curriculum development and academic leadership. He served as Professor of German and Vice-Chancellor of the Central Institute of English and Foreign Languages (CIEFL), Hyderabad, and taught at reputed institutions in the United States, including Emory University, Georgia State University and Georgia Institute of Technology.
-
-                    <button class="expand-btn">Read more <i class="fas fa-chevron-down"></i></button>
-
-                    <div class="full-profile">
-                        His expertise encompasses German language, literature and culture, foreign language teaching methodologies, intercultural communication, higher education, academic leadership, student success and career development.
-
-                        He also delivers lectures on Indian civilization, Hindu philosophy, world religions and social change in India.
-
-                        A recipient of prestigious DAAD, Konrad-Adenauer and Humboldt fellowships, he was honoured with the Jakob-und-Wilhelm-Grimm-Preis in 1990.
-
-                        Based in Atlanta, USA, he regularly visits India for academic collaborations and educational initiatives. His sessions are available in German, English, Hindi and Tamil.
-                    </div>
-                </div>
-            </div>
-
-            <div class="achievements">
-                <h4><i class="fas fa-award"></i> Professional Background</h4>
-
-                <div class="achievement-item">
-                    <i class="fas fa-briefcase"></i>
-                    <div>Emeritus Professor, IIS University, Jaipur, India (2019–2023)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-university"></i>
-                    <div>Professor of German (1975–2007) and Vice-Chancellor (1996–1997 and 2004–2005), CIEFL, Hyderabad</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>Visiting Professor, Emory University, Atlanta, USA (2008–2009, 2010–2011)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                    <div>Visiting Lecturer, Georgia State University, Atlanta, USA (2009–2010, 2011–2013)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-university"></i>
-                    <div>Adjunct Lecturer, Georgia Institute of Technology, Atlanta, USA (2012–2013)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-language"></i>
-                    <div>German Teacher, Goethe-Zentrum Atlanta, USA (2008–2013)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-user-tie"></i>
-                    <div>Academic Advisor, Roseland Academy, USA and Roseland English Medium High School, Jalgaon, India</div>
-                </div>
-            </div>
-
-            <div class="achievements">
-                <h4><i class="fas fa-medal"></i> Distinguished Recognition</h4>
-
-                <div class="achievement-item">
-                    <i class="fas fa-award"></i>
-                    <div>Jakob-und-Wilhelm-Grimm-Preis of the German Democratic Republic (1990)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-certificate"></i>
-                    <div>Alexander von Humboldt Foundation Fellowship (1987–1988 and 1994–1995)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-certificate"></i>
-                    <div>Konrad-Adenauer Foundation Fellowship (1972–1975)</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-certificate"></i>
-                    <div>German Academic Exchange Service (DAAD) Fellowship (1967–1972)</div>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-            <!-- Vijender BusiReddy -->
-            <div class="col-lg-4">
-                <div class="speaker-card">
-                    <div class="speaker-image" style="height: 250px;">
-                        <img src="assets/img/keynote4.jpg" alt="Vijender Busi Reddy">
-                    </div>
-                    <div class="speaker-info">
-                        <h2 class="speaker-name">Vijender Busi Reddy</h2>
-                        <div class="speaker-title">Scientist, ISRO</div>
-            
-                        <div class="speaker-topic">
-                            <h4><i class="fas fa-chalkboard-teacher"></i> Research Focus</h4>
-                            <p>Deep Learning Applications in Remote Sensing</p>
-                        </div>
-            
-                        <div class="abstract-section">
-                            <h4><i class="fas fa-file-alt"></i> Abstract</h4>
-                            <div class="abstract-content">
-                                Dr. Vijender Busi Reddy is a scientist at ISRO, specializing in deep learning applications for remote sensing images and security in wireless networks.
-                                <button class="expand-btn">Read more <i class="fas fa-chevron-down"></i></button>
-                                <div class="full-profile">
-                                    His work focuses on developing real-time object detection methods in remote sensing images and trust-based security models for Ad-Hoc wireless networks and IoT. He has made significant contributions to the field through his research and publications in prestigious journals and conferences, including IEEE and Inderscience. His expertise spans across artificial intelligence, network security, and Internet of Things, and he regularly shares his knowledge through lectures on security, AI, privacy, and IoT to trainees and faculty.
-                                </div>
-                            </div>
-                        </div>
-            
-                        <div class="achievements">
-                            <h4><i class="fas fa-award"></i> Professional Background</h4>
-                            <div class="achievement-item">
-                                <i class="fas fa-briefcase"></i>
-                                <div>Scientist at ISRO since 2008</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-graduation-cap"></i>
-                                <div>Ph.D. in Computer Science from University of Hyderabad (2018)</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-graduation-cap"></i>
-                                <div>M.Tech from IIT Roorkee (2006)</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-award"></i>
-                                <div>IEEE Senior Member</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-trophy"></i>
-                                <div>Best Project Achievement Award, ISRO (2009)</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-users"></i>
-                                <div>Life Member of Astronomical Society of India (ASI)</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-history"></i>
-                                <div>Former Research Engineer at HP R&D Labs, Bangalore</div>
-                            </div>
-                        </div>
-                        <!--
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <i class="fas fa-envelope"></i>
-                                <span>contact@isro.gov.in</span>
-                            </div>
-                        </div>
-                        -->
-                    </div>
-                </div>
-            </div>
-            
-<!-- Dr. Salman Abdul Moiz -->
-<div class="col-lg-4">
-    <div class="speaker-card">
-        <div class="speaker-image" style="height: 250px;">
-            <img src="assets/Speaker -3.jpeg" alt="Dr. Salman Abdul Moiz">
-        </div>
-
-        <div class="speaker-info">
-            <h2 class="speaker-name">Dr. Salman Abdul Moiz</h2>
-
-            <div class="speaker-title">Professor</div>
-
-            <div class="speaker-subtitle">
-                School of Computer & Information Sciences (SCIS),
-                University of Hyderabad, Hyderabad, India
-            </div>
-
-            <div class="speaker-topic">
-                <h4><i class="fas fa-chalkboard-teacher"></i> Research Focus</h4>
-                <p>
-                    Artificial Intelligence, Software Engineering, Machine Learning,
-                    Data Science, Information Security, Blockchain, Smart Learning
-                    Environments, Mobile Computing, and Digital Education Technologies.
-                </p>
-            </div>
-
-            <div class="abstract-section">
-                <h4><i class="fas fa-file-alt"></i> Profile</h4>
-
-                <div class="abstract-content">
-                    Dr. Salman Abdul Moiz is a distinguished academician, researcher,
-                    and technology leader with over 27 years of experience in teaching,
-                    research, and academic administration. He is currently serving as
-                    Professor, School of Computer & Information Sciences (SCIS),
-                    University of Hyderabad, and Director, Centre for Digital Learning,
-                    Training and Resources (CDLTR).
-
-                    <button class="expand-btn">
-                        Read more <i class="fas fa-chevron-down"></i>
-                    </button>
-
-                    <div class="full-profile">
-                        His research contributions span Software Engineering,
-                        Artificial Intelligence, Data Analytics, Information Security,
-                        Blockchain-enabled Systems, and Smart Learning Environments.
-
-                        He has successfully guided multiple Ph.D. scholars and actively
-                        contributes to curriculum development, academic governance,
-                        innovation ecosystems, and industry-academia collaborations.
-
-                        He also serves as President of the Internet Society of India,
-                        Hyderabad Chapter, and is a Senior Member of IEEE and ACM.
-                        He is a Fellow of the Institution of Electronics and
-                        Telecommunication Engineers (FIETE).
-
-                        His contributions to research and education have been
-                        recognized through several prestigious national and
-                        international awards.
-                    </div>
-                </div>
-            </div>
-
-            <div class="achievements">
-                <h4><i class="fas fa-award"></i> Distinguished Recognition</h4>
-
-                <div class="achievement-item">
-                    <i class="fas fa-user-tie"></i>
-                    <div>
-                        Director, Centre for Digital Learning, Training and Resources
-                        (CDLTR), University of Hyderabad
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-university"></i>
-                    <div>
-                        Professor, School of Computer & Information Sciences,
-                        University of Hyderabad
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-users"></i>
-                    <div>
-                        President, Internet Society of India, Hyderabad Chapter
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-star"></i>
-                    <div>Senior Member, IEEE</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-star"></i>
-                    <div>Senior Member, ACM</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-medal"></i>
-                    <div>
-                        Fellow, Institution of Electronics and Telecommunication
-                        Engineers (FIETE)
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-trophy"></i>
-                    <div>
-                        National Award for Excellence in Education 2025
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-award"></i>
-                    <div>Global Top-50 Academician Award 2023</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-medal"></i>
-                    <div>Outstanding Scientist Award 2022</div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-lightbulb"></i>
-                    <div>
-                        Holder of a Blockchain-related Australian Patent
-                        in Smart Learning Technologies
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-book"></i>
-                    <div>
-                        Published 80+ research papers, book chapters,
-                        and conference articles in reputed international
-                        journals and conferences
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-chalkboard-teacher"></i>
-                    <div>
-                        Reviewer, editor, keynote speaker, and resource person
-                        for national and international conferences, FDPs,
-                        and academic initiatives
-                    </div>
-                </div>
-            </div>
-
-            <div class="achievements">
-                <h4><i class="fas fa-graduation-cap"></i> Academic Credentials</h4>
-
-                <div class="achievement-item">
-                    <i class="fas fa-user-graduate"></i>
-                    <div>
-                        Ph.D. in Computer Science & Engineering,
-                        Osmania University
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>
-                        M.Tech. in Computer Science & Engineering,
-                        Osmania University
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>
-                        M.Phil. in Computer Science,
-                        Madurai Kamaraj University
-                    </div>
-                </div>
-
-                <div class="achievement-item">
-                    <i class="fas fa-graduation-cap"></i>
-                    <div>
-                        MCA, Osmania University
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-info">
-                <div class="contact-item">
-                    <i class="fas fa-envelope"></i>
-                    <span>
-                        <a href="mailto:salman@uohyd.ac.in">
-                            salman@uohyd.ac.in
-                        </a>
-                    </span>
-                </div>
-
-                <div class="contact-item">
-                    <i class="fas fa-phone"></i>
-                    <span>
-                        <a href="tel:+919885049992">
-                            +91 98850 49992
-                        </a>
-                    </span>
-                </div>
-
-                <div class="contact-item">
-                    <i class="fas fa-building"></i>
-                    <span>
-                        School of Computer & Information Sciences,
-                        University of Hyderabad, Hyderabad, Telangana, India
-                    </span>
-                </div>
-            </div>
-
-        </div>
-    </div>
-</div>
-
-            <!-- Pawan Lingras -->
-            <div class="col-lg-4">
-                <div class="speaker-card">
-                    <div class="speaker-image" style="height: 250px;">
-                        <img src="assets/img/keynote5.png" alt="Pawan Lingras">
-                    </div>
-                    <div class="speaker-info">
-                        <h2 class="speaker-name">Dr. Pawan Lingras</h2>
-                        <div class="speaker-title">Professor, Department of Mathematics and Computing Science</div>
-                        <div class="speaker-subtitle">Saint Mary's University, Halifax, Nova Scotia, Canada</div>
-                        <div class="speaker-subtitle">Director, Master of Science in Computing and Data Analytics Program</div>
-                        
-                        <div class="speaker-topic">
-                            <h4><i class="fas fa-microscope"></i> Research Areas</h4>
-                            <p>Data Mining, Artificial Intelligence, Machine Learning, Big Data, Wearable Technology, Image Processing, Intelligent Transportation Systems, Evolutionary Algorithms</p>
-                        </div>
-            
-                        <div class="abstract-section">
-                            <h4><i class="fas fa-file-alt"></i> Profile</h4>
-                            <div class="abstract-content">
-                                Dr. Pawan Lingras is a distinguished academic with extensive experience in computing science and data analytics. His research and teaching have significantly impacted the field of computer science and data analytics, earning him multiple prestigious awards and grants.
-                                <button class="expand-btn">Read more <i class="fas fa-chevron-down"></i></button>
-                                <div class="full-profile">
-                                    Dr. Lingras completed his Bachelor of Technology in Civil Engineering from IIT Bombay and pursued his graduate studies, including a Ph.D. in Computer Science, at the University of Regina, Saskatchewan, Canada. His academic career has been marked by significant achievements in research and teaching excellence.
-            
-                                    As a prolific researcher, he has authored over 210 research papers in international journals and conferences, co-authored three textbooks, and co-edited multiple volumes of research papers. His research has been consistently supported by the Natural Sciences and Engineering Research Council (NSERC) Discovery Grant for 30 years, along with various other funding programs.
-            
-                                    His international impact is evidenced by his roles as a visiting professor at Munich University of Applied Sciences and IIT Gandhinagar, and as a research supervisor at Institut Supérieur de Gestion de Tunis. He has delivered more than 45 invited talks at institutions worldwide, fostering international collaborations across the USA, UK, Hong Kong, China, and Tunisia.
-            
-                                    Dr. Lingras's dedication to teaching has been recognized through multiple awards, including the President's Award for Excellence in Research, the Father William A. Stewart, S.J., Medal for Excellence in Teaching, and the Faculty of Science Teaching Excellence Award.
-                                </div>
-                            </div>
-                        </div>
-            
-                        <div class="achievements">
-                            <h4><i class="fas fa-award"></i> Professional Excellence</h4>
-                            <div class="achievement-item">
-                                <i class="fas fa-graduation-cap"></i>
-                                <div>Ph.D. in Computer Science, University of Regina</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-book"></i>
-                                <div>Author of 210+ Research Papers and 3 Textbooks</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-dollar-sign"></i>
-                                <div>Secured $3.5M+ in Research Grants</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-trophy"></i>
-                                <div>Multiple Teaching Excellence Awards</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-chalkboard-teacher"></i>
-                                <div>45+ Invited Talks Worldwide</div>
-                            </div>
-                            <div class="achievement-item">
-                                <i class="fas fa-globe"></i>
-                                <div>Extensive International Academic Collaborations</div>
-                            </div>
-                        </div>
-            
-                        <div class="contact-info">
-                            <div class="contact-item">
-                                <i class="fas fa-building"></i>
-                                <span>Department of Mathematics and Computing Science, Saint Mary's University</span>
-                            </div>
-                            <div class="contact-item">
-                                <i class="fas fa-map-marker-alt"></i>
-                                <span>Halifax, Nova Scotia, Canada</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-             <!-- End of row -->
-        </div> <!-- End of container -->
-
-        <!-- Footer (optional) -->
-        <footer class="text-center py-4">
-            <p>&copy; 2025 ICAITPR. All Rights Reserved.</p>
-        </footer>
-
-        <!-- JavaScript files -->
-        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
-        <script>
-            // Script to toggle the "Read more" functionality
-            const expandBtns = document.querySelectorAll('.expand-btn');
-            expandBtns.forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const fullProfile = this.nextElementSibling;
-                    const icon = this.querySelector('i');
-                    fullProfile.classList.toggle('show');
-                    icon.classList.toggle('fa-chevron-down');
-                    icon.classList.toggle('fa-chevron-up');
-                });
+                icon.classList.toggle('fa-chevron-down', !isOpen);
+                icon.classList.toggle('fa-chevron-up', isOpen);
+                label.textContent = isOpen ? 'Read less' : 'Read more';
+                btn.setAttribute('aria-expanded', isOpen);
             });
-        </script>
+        });
+    </script>
 </body>
 
 </html>
