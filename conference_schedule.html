@@ -26,45 +26,67 @@
 
     <style>
         :root {
-            --primary-color: #1a365d;
-            --accent-color: #4299e1;
-            --text-color: #2d3748;
-            --border-color: #e2e8f0;
+            --navy: #0b1f3a; --blue: #14418a; --teal: #0f6b73; --plum: #5b3f8c; --green: #2f6b3f;
+            --gold: #b8892b; --gold-soft: #e9d9b0; --slate: #475569;
+            --text-color: #1f2937; --border-color: #94a3b8; --page-bg: #eef1f6;
         }
-        body { font-family: 'Inter', system-ui, sans-serif; color: var(--text-color); background: linear-gradient(135deg, #f6f6f8 0%, #f0f2f5 100%); line-height: 1.5; }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; color: var(--text-color); background: var(--page-bg); line-height: 1.5; }
         .schedule-section { padding: 130px 0 60px; }
         .schedule-section .container { width: 96%; max-width: 1200px; }
-        .section-title { position: relative; padding-bottom: 12px; margin-bottom: 1rem; font-size: 2.2rem; font-weight: 600; color: var(--primary-color); text-align: center; }
-        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 3px; background: var(--accent-color); border-radius: 2px; }
-        .sub-note { text-align: center; margin-bottom: 1.5rem; color: #4a5568; }
-        .download-wrap { text-align: center; margin-bottom: 2rem; }
-        .download-btn { display: inline-block; padding: 0.7rem 1.6rem; color: #fff; background: var(--primary-color); border-radius: 0.5rem; text-decoration: none; font-weight: 500; }
-        .download-btn:hover { background: var(--accent-color); color: #fff; }
+        .section-title { position: relative; padding-bottom: 14px; margin-bottom: 1rem; font-size: 2.4rem; font-weight: 800; color: var(--navy); text-align: center; letter-spacing: .2px; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 110px; height: 4px; background: var(--gold); border-radius: 2px; }
+        .sub-note { text-align: center; margin-bottom: 1.5rem; color: var(--slate); font-weight: 600; }
 
-        .day-title { margin: 2.5rem 0 0; padding: 0.7rem 1rem; font-size: 1.3rem; font-weight: 600; color: #fff; background: var(--primary-color); border-radius: 0.6rem 0.6rem 0 0; }
-        .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border-color); border-radius: 0 0 0.6rem 0.6rem; }
+        /* download button */
+        .download-wrap { text-align: center; margin-bottom: 1.2rem; }
+        .download-btn { display: inline-flex; align-items: center; gap: .6rem; padding: .85rem 2.1rem; font-size: 1.05rem; font-weight: 700; color: #fff; background: var(--blue); border: 2px solid var(--blue); border-radius: .5rem; text-decoration: none; cursor: pointer; box-shadow: 0 4px 12px rgba(11, 31, 58, .25); transition: background .2s ease, transform .2s ease, box-shadow .2s ease; }
+        .download-btn i { color: var(--gold-soft); }
+        .download-btn:hover { color: #fff; background: var(--navy); border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 18px rgba(11, 31, 58, .35); }
+        .download-btn[aria-busy="true"] { opacity: .75; pointer-events: none; }
+        #dlMsg { display: none; max-width: 640px; margin: .8rem auto 0; padding: .6rem 1rem; font-weight: 600; color: #7f1d1d; background: #fdecec; border: 1px solid #b91c1c; border-left: 5px solid #b91c1c; border-radius: .4rem; }
+
+        /* quick-jump pills */
+        .jump-nav { position: sticky; top: 90px; z-index: 5; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1rem; padding: .55rem; background: rgba(255,255,255,.97); border: 1px solid var(--border-color); border-bottom: 3px solid var(--gold); border-radius: .6rem; box-shadow: 0 3px 10px rgba(11,31,58,.12); }
+        .jump-nav a { padding: .4rem 1.2rem; font-weight: 700; font-size: .93rem; color: var(--navy); background: #e6ebf4; border-radius: .4rem; text-decoration: none; transition: background .15s, color .15s; }
+        .jump-nav a:hover, .jump-nav a:focus-visible { background: var(--navy); color: #fff; }
+
+        .day-title { display: flex; align-items: center; gap: .6rem; margin: 2.5rem 0 0; padding: .95rem 1.2rem; font-size: 1.35rem; font-weight: 700; color: #fff; background: var(--navy); border-radius: .6rem .6rem 0 0; border-bottom: 4px solid var(--gold); scroll-margin-top: 170px; }
+        .table-wrap { overflow-x: auto; background: #fff; border: 2px solid var(--navy); border-top: 0; border-radius: 0 0 .6rem .6rem; box-shadow: 0 6px 18px rgba(11, 31, 58, .15); }
         .sched { width: 100%; margin: 0; border-collapse: collapse; font-size: 1rem; }
-        .sched td, .sched th { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
-        .sched td.time { width: 190px; white-space: nowrap; font-weight: 600; color: var(--primary-color); background: #f7fafc; }
-        .sched .venue { display: block; font-size: 0.92rem; color: #4a5568; }
-        .sched ul { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.95rem; text-align: left; }
+        .sched td, .sched th { padding: .8rem 1rem; border-bottom: 3px solid #fff; vertical-align: top; }
+        .sched th { color: #fff; background: var(--navy); font-weight: 700; }
+        .sched td.time { width: 200px; white-space: nowrap; font-weight: 700; color: #fff; background: var(--blue); }
+        .sched .venue { display: block; margin-top: 2px; font-size: .9rem; font-weight: 600; color: var(--slate); }
+        .sched ul { margin: .5rem 0 0; padding-left: 1.1rem; font-size: .96rem; text-align: left; }
+        .sched ul li { margin-bottom: 2px; }
 
-        /* row types */
-        .r-reg td { background: #fff8c5; } .r-break td { background: #fffbe0; text-align: center; }
-        .r-break td.time { text-align: left; }
-        .r-inaug td.body { background: #fdebd8; } .r-key td.body { background: #e1f1f6; }
-        .r-val td.body { background: #fdebd8; } .r-fun td.body { background: #ece4f4; }
-        .r-tour td.body { background: #efe9d2; }
-        .parallel { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
-        .parallel > div { padding: 0.7rem; border-radius: 0.5rem; font-size: 0.97rem; }
-        .p-tech { background: #e8f0d4; } .p-tut { background: #d8ecd0; } .p-poster { background: #eef5e2; }
-        .parallel h5 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 700; color: var(--primary-color); }
+        /* row types: deep time cell + soft tinted body + solid accent edge */
+        .r-reg td { background: #e4e9f1; font-weight: 700; color: var(--navy); } .r-reg td.time { background: var(--slate); color: #fff; }
+        .r-break td { background: #f4eddc; text-align: center; font-weight: 700; color: #5b4417; } .r-break td.time { text-align: left; background: var(--gold); color: #fff; }
+        .r-inaug td.body, .r-val td.body { background: #d6e3f7; border-left: 6px solid var(--blue); } .r-inaug td.time, .r-val td.time { background: var(--blue); }
+        .r-key td.body { background: #d2eaec; border-left: 6px solid var(--teal); } .r-key td.time { background: var(--teal); }
+        .r-fun td.body { background: #e5def2; border-left: 6px solid var(--plum); } .r-fun td.time { background: var(--plum); }
+        .r-tour td.body { background: #d9ebdc; border-left: 6px solid var(--green); } .r-tour td.time { background: var(--green); }
+
+        .parallel { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: .7rem; }
+        .parallel > div { padding: .9rem; border-radius: .5rem; font-size: .97rem; border-top: 5px solid; }
+        .parallel > .p-tech { background: #dce7f8; border-top-color: var(--blue); }
+        .parallel > .p-tut { background: #d5ece8; border-top-color: #0f766e; }
+        .parallel > .p-poster { background: #e8e1f4; border-top-color: var(--plum); }
+        .parallel h5 { margin: 0 0 .35rem; font-size: 1.03rem; font-weight: 800; color: var(--navy); }
 
         /* paper allocation */
-        .search-box { max-width: 420px; margin: 0 auto 1rem; }
-        .chips span { display: inline-block; margin: 2px; padding: 1px 8px; font-size: 0.9rem; font-weight: 600; background: #fdebd8; border-radius: 1rem; }
-        .chips span.hit { background: #f6ad55; color: #000; }
-        #noResult { display: none; text-align: center; padding: 1rem; }
+        .search-box { max-width: 460px; margin: .5rem auto 1rem; border: 2px solid var(--blue); border-radius: .5rem; padding: .6rem 1.2rem; font-weight: 600; }
+        .search-box:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(184, 137, 43, .25); }
+        .chips span { display: inline-block; margin: 2px; padding: 2px 10px; font-size: .9rem; font-weight: 700; color: var(--navy); background: #dce7f8; border: 1px solid #b4c6e6; border-radius: .9rem; }
+        .chips span.hit { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 0 0 3px var(--gold-soft); }
+        #paperRows tr:nth-child(even) td:not(.time) { background: #f1f4f9; }
+        #noResult { display: none; text-align: center; padding: 1rem; font-weight: 700; color: #b91c1c; }
+        #resultCount { text-align: center; margin: -.4rem 0 .8rem; font-weight: 600; color: var(--navy); min-height: 1.5em; }
+
+        @media (max-width: 767px) { .sched td.time { white-space: normal; width: 110px; } .jump-nav { top: 70px; } .section-title { font-size: 1.9rem; } }
+        @media print { header, footer, .jump-nav, .download-wrap, .search-box { display: none !important; } .schedule-section { padding-top: 0; } body { background: #fff; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
     </style>
 </head>
 
@@ -118,12 +140,17 @@
             <p class="sub-note">3rd International Conference on Artificial Intelligence Trends and Pattern Recognition (ICAITPR-2026)<br>21st – 23rd December 2026 · Vardhaman College of Engineering, Hyderabad</p>
 
             <div class="download-wrap">
-                <!-- PDF must be uploaded to the assets folder of your repo with exactly this name -->
-                <a class="download-btn" href="assets/ICAITPR-2026_Program_Schedule.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Download Schedule (PDF)</a>
+                <!-- GitHub file: assets/ICAITPR-2026_Program Schedule.pdf  (space in the name is written as %20 in the link) -->
+                <a id="dlBtn" class="download-btn" href="assets/ICAITPR-2026_Program%20Schedule.pdf" download="ICAITPR-2026_Program_Schedule.pdf"><i class="fas fa-file-pdf"></i> Download Schedule (PDF)</a>
+                <div id="dlMsg" role="alert">Sorry, the PDF could not be downloaded right now. Please try again in a few minutes or contact the organizers.</div>
             </div>
 
+            <nav class="jump-nav" aria-label="Jump to section">
+                <a href="#day1">Day 1</a><a href="#day2">Day 2</a><a href="#day3">Day 3</a><a href="#papers">Paper Allocation</a>
+            </nav>
+
             <!-- ===== DAY 1 ===== -->
-            <h3 class="day-title">Day 1 – Monday, 21st December 2026</h3>
+            <h3 class="day-title" id="day1">Day 1 – Monday, 21st December 2026</h3>
             <div class="table-wrap"><table class="sched">
                 <tr class="r-reg"><td class="time">9:01 – 9:30 AM</td><td><strong>Registration</strong></td></tr>
                 <tr class="r-inaug"><td class="time">9:30 – 10:55 AM</td><td class="body">
@@ -157,7 +184,7 @@
             </table></div>
 
             <!-- ===== DAY 2 ===== -->
-            <h3 class="day-title">Day 2 – Tuesday, 22nd December 2026</h3>
+            <h3 class="day-title" id="day2">Day 2 – Tuesday, 22nd December 2026</h3>
             <div class="table-wrap"><table class="sched">
                 <tr class="r-key"><td class="time">9:30 – 10:30 AM</td><td class="body"><strong>Keynote Address-3</strong> – Dr. Salman Abdul Moiz, AI Lab, School of Computer &amp; Information Sciences, University of Hyderabad<br>Topic: Trustworthy Generative AI: Addressing Bias, Hallucinations, Explainability, Privacy, and Accountability in Foundation Models<span class="venue">Venue: Mini Auditorium</span></td></tr>
                 <tr class="r-break"><td class="time">10:30 – 11:00 AM</td><td>High Tea</td></tr>
@@ -181,7 +208,7 @@
             </table></div>
 
             <!-- ===== DAY 3 ===== -->
-            <h3 class="day-title">Day 3 – Wednesday, 23rd December 2026</h3>
+            <h3 class="day-title" id="day3">Day 3 – Wednesday, 23rd December 2026</h3>
             <div class="table-wrap"><table class="sched">
                 <tr class="r-tour"><td class="time">10:00 AM onwards</td><td class="body"><strong>Hyderabad City Tour</strong></td></tr>
             </table></div>
@@ -194,6 +221,7 @@
                     <thead><tr><th>Day &amp; Time</th><th>Track</th><th>Session</th><th>Venue</th><th>Paper IDs</th></tr></thead>
                     <tbody id="paperRows"></tbody>
                 </table>
+                <div id="resultCount" aria-live="polite"></div>
                 <div id="noResult">No session found for this Paper ID.</div>
             </div>
         </div>
@@ -236,6 +264,7 @@
                 '</td><td>Room ' + r[3] + '<span class="venue">First Floor, 1st Block</span></td><td class="chips">' + chips + '</td>';
             tbody.appendChild(tr);
         });
+        var resultCount = document.getElementById('resultCount');
         document.getElementById('paperSearch').addEventListener('input', function () {
             var q = this.value.trim(), shown = 0;
             tbody.querySelectorAll('tr').forEach(function (tr) {
@@ -250,7 +279,33 @@
                 if (show) shown++;
             });
             document.getElementById('noResult').style.display = shown ? 'none' : 'block';
+            resultCount.textContent = q && shown ? 'Paper ' + q + ' found in ' + shown + ' session' + (shown > 1 ? 's' : '') + '.' : '';
         });
+
+        // PDF download: fetch the file first so a missing file never lands the user on a 404 page
+        (function () {
+            var btn = document.getElementById('dlBtn'), msg = document.getElementById('dlMsg');
+            btn.addEventListener('click', function (e) {
+                if (!window.fetch || !window.URL || !URL.createObjectURL) return;   // old browser: normal link download
+                e.preventDefault();
+                msg.style.display = 'none';
+                btn.setAttribute('aria-busy', 'true');
+                fetch(btn.getAttribute('href'))
+                    .then(function (r) {
+                        if (!r.ok) throw new Error('HTTP ' + r.status);
+                        return r.blob();
+                    })
+                    .then(function (blob) {
+                        var url = URL.createObjectURL(new Blob([blob], { type: 'application/pdf' }));
+                        var a = document.createElement('a');
+                        a.href = url; a.download = btn.getAttribute('download');
+                        document.body.appendChild(a); a.click(); a.remove();
+                        setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+                    })
+                    .catch(function () { msg.style.display = 'block'; })
+                    .then(function () { btn.removeAttribute('aria-busy'); });
+            });
+        })();
     </script>
 </body>
 
