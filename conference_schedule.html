@@ -2,153 +2,256 @@
 <html lang="en">
 
 <head>
-  <meta charset="utf-8">
-  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Conference Schedule - ICAITPR 2026</title>
+    <meta name="description" content="Program schedule and technical session allocation of ICAITPR 2026">
 
-  <title>ICAITPR 2026</title>
-  <meta content="" name="description">
-  <meta content="" name="keywords">
+    <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
 
-  <!-- carousel css -->
-  <link rel="shortcut icon" href="assets/img/favicon.png" type="image/x-icon">
-  <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css">
-  <link rel="stylesheet" href="assets/css/carousel.css">
+    <!-- Vendor CSS -->
+    <link rel="stylesheet" href="assets/css/owl.carousel.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/4.5.6/css/ionicons.min.css">
+    <link rel="stylesheet" href="assets/css/carousel.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
 
-  <!-- footer files -->
+    <!-- Template CSS -->
+    <link href="assets/css/style.css" rel="stylesheet">
+    <link href="assets/css/main.css" rel="stylesheet">
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --accent-color: #4299e1;
+            --text-color: #2d3748;
+            --border-color: #e2e8f0;
+        }
+        body { font-family: 'Inter', system-ui, sans-serif; color: var(--text-color); background: linear-gradient(135deg, #f6f6f8 0%, #f0f2f5 100%); line-height: 1.5; }
+        .schedule-section { padding: 130px 0 60px; }
+        .schedule-section .container { width: 96%; max-width: 1200px; }
+        .section-title { position: relative; padding-bottom: 12px; margin-bottom: 1rem; font-size: 2.2rem; font-weight: 600; color: var(--primary-color); text-align: center; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 3px; background: var(--accent-color); border-radius: 2px; }
+        .sub-note { text-align: center; margin-bottom: 1.5rem; color: #4a5568; }
+        .download-wrap { text-align: center; margin-bottom: 2rem; }
+        .download-btn { display: inline-block; padding: 0.7rem 1.6rem; color: #fff; background: var(--primary-color); border-radius: 0.5rem; text-decoration: none; font-weight: 500; }
+        .download-btn:hover { background: var(--accent-color); color: #fff; }
 
-  <!-- Google Fonts -->
-  <link
-    href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i"
-    rel="stylesheet">
+        .day-title { margin: 2.5rem 0 0; padding: 0.7rem 1rem; font-size: 1.3rem; font-weight: 600; color: #fff; background: var(--primary-color); border-radius: 0.6rem 0.6rem 0 0; }
+        .table-wrap { overflow-x: auto; background: #fff; border: 1px solid var(--border-color); border-radius: 0 0 0.6rem 0.6rem; }
+        .sched { width: 100%; margin: 0; border-collapse: collapse; font-size: 1rem; }
+        .sched td, .sched th { padding: 0.65rem 0.9rem; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+        .sched td.time { width: 190px; white-space: nowrap; font-weight: 600; color: var(--primary-color); background: #f7fafc; }
+        .sched .venue { display: block; font-size: 0.92rem; color: #4a5568; }
+        .sched ul { margin: 0.4rem 0 0; padding-left: 1.1rem; font-size: 0.95rem; text-align: left; }
 
-  <!-- Vendor CSS Files -->
-  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
-  <link href="assets/vendor/boxicons/css/boxicons.min.css" rel="stylesheet">
-  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
-  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+        /* row types */
+        .r-reg td { background: #fff8c5; } .r-break td { background: #fffbe0; text-align: center; }
+        .r-break td.time { text-align: left; }
+        .r-inaug td.body { background: #fdebd8; } .r-key td.body { background: #e1f1f6; }
+        .r-val td.body { background: #fdebd8; } .r-fun td.body { background: #ece4f4; }
+        .r-tour td.body { background: #efe9d2; }
+        .parallel { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.6rem; }
+        .parallel > div { padding: 0.7rem; border-radius: 0.5rem; font-size: 0.97rem; }
+        .p-tech { background: #e8f0d4; } .p-tut { background: #d8ecd0; } .p-poster { background: #eef5e2; }
+        .parallel h5 { margin: 0 0 0.3rem; font-size: 1rem; font-weight: 700; color: var(--primary-color); }
 
-  <!-- Template Main CSS File -->
-  <link href="assets/css/style.css" rel="stylesheet">
-  <link href="assets/css/main.css" rel="stylesheet">
-
+        /* paper allocation */
+        .search-box { max-width: 420px; margin: 0 auto 1rem; }
+        .chips span { display: inline-block; margin: 2px; padding: 1px 8px; font-size: 0.9rem; font-weight: 600; background: #fdebd8; border-radius: 1rem; }
+        .chips span.hit { background: #f6ad55; color: #000; }
+        #noResult { display: none; text-align: center; padding: 1rem; }
+    </style>
 </head>
 
 <body>
+    <!-- ========== HEADER ========== -->
+    <header id="header">
+        <div class="container d-flex align-items-center justify-content-between">
+            <div class="logo me-auto">
+                <a href="index.html"><img src="assets/img/sponsors/newlogo-vardhaman.jpeg" alt="Vardhaman College" height="70"></a>&nbsp;&nbsp;&nbsp;&nbsp;
+                <a href="index.html"><img src="./assets/img/logo.png" alt="ICAITPR" height="70"></a>
+            </div>
+            <nav id="navbar" class="navbar">
+                <ul>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="index.html#hero">Home</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdownAbout" role="button" data-bs-toggle="dropdown" aria-expanded="false">About</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownAbout">
+                            <li><a class="dropdown-item" href="index.html#about-icaitpr">About ICAITPR</a></li>
+                            <li><a class="dropdown-item" href="about_college.html">About College</a></li>
+                            <li><a class="dropdown-item" href="icaitpr24.html">About ICAITPR-2024</a></li>
+                            <li><a class="dropdown-item" href="icaitpr22.html">About ICAITPR-2022</a></li>
+                        </ul>
+                    </li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="commitees.html">Committee</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link nav-link-ltr dropdown-toggle active" href="#" id="navbarDropdownCfp" role="button" data-bs-toggle="dropdown" aria-expanded="false">Call For Papers</a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdownCfp">
+                            <li><a class="dropdown-item" href="call_for_papers.html">Call for papers</a></li>
+                            <li><a class="dropdown-item" href="https://forms.office.com/pages/responsepage.aspx?id=ngJKCDUUvECCAYfsGyUfs5H1W4Mk1VxFun_M18T4WfNUQ1oxSjJMRkNUR0ZQNEFKVFJUVlVYR0NTNy4u&route=shorturl">Call for reviewers</a></li>
+                            <li><a class="dropdown-item" href="conference_schedule.html">Conference Schedule</a></li>
+                            <li><a class="dropdown-item" href="index.html#services">List of Tracks</a></li>
+                            <li><a class="dropdown-item" href="instructionpage.html">Authors Guidelines</a></li>
+                            <li><a class="dropdown-item" href="construct.html">Workshops</a></li>
+                        </ul>
+                    </li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="construct.html">Speakers</a></li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="sponsers_and_patners.html">Sponsors and partners</a></li>
+                    <li><a class="nav-link nav-link-ltr" href="brochure.html">Brochure</a></li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="register.html">Registration</a></li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="index.html#dates">Important Dates</a></li>
+                    <li><a class="nav-link nav-link-ltr scrollto" href="index.html#contact">Contact</a></li>
+                </ul>
+                <i class="bi bi-list mobile-nav-toggle"></i>
+            </nav>
+        </div>
+    </header>
 
-  <!-- ======= Header ======= -->
-  <header id="header">
-    <div class="container d-flex align-items-center justify-content-between">
+    <main class="schedule-section">
+        <div class="container">
+            <h2 class="section-title">Conference Schedule</h2>
+            <p class="sub-note">3rd International Conference on Artificial Intelligence Trends and Pattern Recognition (ICAITPR-2026)<br>21st – 23rd December 2026 · Vardhaman College of Engineering, Hyderabad</p>
 
-      <div class="logo" class="me-auto">
-        <a href="index.html">
-          <img src="assets/img/sponsors/newlogo-vardhaman.jpeg" alt="" height="70">
-        </a>&nbsp;&nbsp;&nbsp;&nbsp;
-        <a href="index.html">
-          <img src="./assets/img/logo.png" alt="" height="70">
-        </a>
-      </div>
+            <div class="download-wrap">
+                <!-- PDF must be uploaded to the assets folder of your repo with exactly this name -->
+                <a class="download-btn" href="assets/ICAITPR-2026_Program_Schedule.pdf" target="_blank" rel="noopener"><i class="fas fa-file-pdf"></i> Download Schedule (PDF)</a>
+            </div>
 
-      <nav id="navbar" class="navbar">
-        <ul>
-          <li><a class="nav-link nav-link-ltr scrollto active" href="index.html#hero">Home</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              About
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <li><a class="dropdown-item" href="index.html#about-icaitpr">About ICAITPR</a></li>
-              <li><a class="dropdown-item" href="about_college.html">About College</a></li>
-              <li><a class="dropdown-item" href="icaitpr24.html">About ICAITPR-2024</a></li>
-              <li><a class="dropdown-item" href="icaitpr22.html">About ICAITPR-2022</a></li>
-            </ul>
-          </li>
-          <li><a class="nav-link nav-link-ltr scrollto" href="commitees.html">Committee</a></li>
-          <li class="nav-item dropdown">
-            <a class="nav-link nav-link-ltr dropdown-toggle" href="#" id="navbarDropdown" role="button"
-              data-bs-toggle="dropdown" aria-expanded="false">
-              Call For Papers
-            </a>
-            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-              <li><a class="dropdown-item" href="call_for_papers.html">Call for papers</a></li>
-              <li><a class="dropdown-item" href="https://forms.office.com/pages/responsepage.aspx?id=ngJKCDUUvECCAYfsGyUfs5H1W4Mk1VxFun_M18T4WfNUQ1oxSjJMRkNUR0ZQNEFKVFJUVlVYR0NTNy4u&route=shorturl">Call for reviewers</a></li>
-              <li><a class="dropdown-item" href="conference_schedule.html">Conference Schedule</a></li>
-              <li><a class="dropdown-item" href="index.html#services">List of Tracks</a></li>
-              <li><a class="dropdown-item" href="instructionpage.html">Authors Guidelines</a></li>
-              <li><a class="dropdown-item" href="construct.html">Workshops</a></li>
-            </ul>
-          </li>
-          <li><a class="nav-link nav-link-ltr scrollto" href="speakers.html">Speakers</a></li>
-          <li><a class="nav-link nav-link-ltr scrollto" href="sponsers_and_partners.html">Sponsors and partners</a></li>
-          <li><a class="nav-link nav-link-ltr" href="brochure.html">Brochure</a></li>
-          <li><a class="nav-link nav-link-ltr scrollto" href="register.html">Registration</a></li>
-          <li><a class="nav-link nav-link-ltr scrollto" href="index.html#dates">Important Dates</a></li>
-          <li><a class="nav-link nav-link-ltr scrollto" href="index.html#contact">Contact</a></li>
-        </ul>
-        <i class="bi bi-list mobile-nav-toggle"></i>
-      </nav>
-    </div>
-  </header>
+            <!-- ===== DAY 1 ===== -->
+            <h3 class="day-title">Day 1 – Monday, 21st December 2026</h3>
+            <div class="table-wrap"><table class="sched">
+                <tr class="r-reg"><td class="time">9:01 – 9:30 AM</td><td><strong>Registration</strong></td></tr>
+                <tr class="r-inaug"><td class="time">9:30 – 10:55 AM</td><td class="body">
+                    <strong>Inauguration</strong><span class="venue">Venue: Mini Auditorium</span>
+                    <ul>
+                        <li>9:30–9:35 AM – Welcome of Dignitaries</li>
+                        <li>9:35–9:40 AM – Lighting of Lamp &amp; Prayer Song</li>
+                        <li>9:40–9:50 AM – Welcome Address by Hon’ble Principal, Prof. J.V.R. Ravindra, VCE, Hyderabad</li>
+                        <li>9:50–10:00 AM – Introduction of ICAITPR-2026 by Dr. Shanthi Makka (General Chair, ICAITPR-2026, HOD-CSD)</li>
+                        <li>10:00–10:10 AM – Address by Chief Guest</li>
+                        <li>10:10–10:20 AM – Launch of Souvenir</li>
+                        <li>10:20–10:30 AM – Address by IEEE Hyderabad Section Chair</li>
+                        <li>10:30–10:40 AM – Address by IEEE Hyderabad Section Vice-Chair</li>
+                        <li>10:40–10:50 AM – Address by Chair Conference Committee, IEEE Hyderabad Section</li>
+                        <li>10:50–10:55 AM – Vote of Thanks by Dr. G. Sreenivasulu (General Chair, ICAITPR-2026, HOD-IT)</li>
+                        <li>10:55–11:00 AM – National Anthem</li>
+                    </ul></td></tr>
+                <tr class="r-break"><td class="time">11:00 – 11:15 AM</td><td>High Tea</td></tr>
+                <tr class="r-key"><td class="time">11:15 AM – 12:00 PM</td><td class="body"><strong>Keynote Address-1</strong> – Prof. Dr. Vridhagiri Ganeshan<br>Topic: Beyond Translation: Cultural Intelligence, Human Judgment and Responsibility in the Age of AI<span class="venue">Venue: Mini Auditorium</span></td></tr>
+                <tr class="r-key"><td class="time">12:00 – 1:00 PM</td><td class="body"><strong>Keynote Address-2</strong> – Dr. Vijender Busi Reddy, Scientist, ADRIN-ISRO, Hyderabad<br>Topic: Beyond Accuracy: Pitfalls and Challenges of AI in Remote Sensing<span class="venue">Venue: Mini Auditorium</span></td></tr>
+                <tr class="r-break"><td class="time">1:00 – 2:00 PM</td><td>Networking Lunch</td></tr>
+                <tr><td class="time">2:00 – 3:15 PM</td><td><div class="parallel">
+                    <div class="p-tech"><h5>Technical Sessions 1–4</h5>(parallel sessions)<span class="venue">Venues: 1120, 1121, 1122, 1123</span></div>
+                    <div class="p-tut"><h5>Tutorial Sessions</h5><strong>Ms. Amulya Gangishetti</strong>, Data Software Engineer, EPAM Systems<br>Topic: Building with AI: From LLMs to Intelligent Applications<span class="venue">Venue: 1001</span><br><strong>Mr. Mohammed Irfan Ahmed</strong>, TEC Analyst – Software Engineer, Evernorth Health Services<br>Topic: Generative and Conversational AI<span class="venue">Venue: 1002</span></div>
+                    <div class="p-poster"><h5>Poster Presentation &amp; Exhibition</h5><span class="venue">Venue: Glass Building</span></div></div></td></tr>
+                <tr class="r-break"><td class="time">3:15 – 3:30 PM</td><td>High Tea</td></tr>
+                <tr><td class="time">3:30 – 4:45 PM</td><td><div class="parallel">
+                    <div class="p-tech"><h5>Technical Sessions 5–8</h5>(parallel sessions)<span class="venue">Venues: 1126, 1127, 1129, 1130</span></div>
+                    <div class="p-tut"><h5>Tutorial Sessions</h5><strong>Ms. Amulya Gangishetti</strong>, Data Software Engineer, EPAM Systems<br>Topic: Building with AI: From LLMs to Intelligent Applications<span class="venue">Venue: 1001</span><br><strong>Mr. Mohammed Irfan Ahmed</strong>, TEC Analyst – Software Engineer, Evernorth Health Services<br>Topic: Generative and Conversational AI<span class="venue">Venue: 1002</span></div>
+                    <div class="p-poster"><h5>Poster Presentation &amp; Exhibition</h5><span class="venue">Venue: Glass Building</span></div></div></td></tr>
+            </table></div>
 
-  <!-- ======= Conference Schedule Section ======= -->
-  <section id="conference-program" class="section-with-bg mt-5">
-    <div class="container">
-      <div class="section-header">
-        <h2>ICAITPR 2026 Conference Program</h2>
-        <p>21<sup>st</sup> - 23<sup>rd</sup> December, 2026</p>
-      </div>
-    </div>
+            <!-- ===== DAY 2 ===== -->
+            <h3 class="day-title">Day 2 – Tuesday, 22nd December 2026</h3>
+            <div class="table-wrap"><table class="sched">
+                <tr class="r-key"><td class="time">9:30 – 10:30 AM</td><td class="body"><strong>Keynote Address-3</strong> – Dr. Salman Abdul Moiz, AI Lab, School of Computer &amp; Information Sciences, University of Hyderabad<br>Topic: Trustworthy Generative AI: Addressing Bias, Hallucinations, Explainability, Privacy, and Accountability in Foundation Models<span class="venue">Venue: Mini Auditorium</span></td></tr>
+                <tr class="r-break"><td class="time">10:30 – 11:00 AM</td><td>High Tea</td></tr>
+                <tr><td class="time">11:00 AM – 12:30 PM</td><td><div class="parallel">
+                    <div class="p-tech"><h5>Technical Sessions 9–13</h5>(parallel sessions)<span class="venue">Venues: 1119, 1120, 1121, 1122, 1123</span></div>
+                    <div class="p-poster"><h5>Poster Presentation &amp; Exhibition</h5><span class="venue">Venue: Glass Building</span></div></div></td></tr>
+                <tr class="r-break"><td class="time">12:30 – 1:30 PM</td><td>Networking Lunch</td></tr>
+                <tr><td class="time">1:30 – 3:30 PM</td><td><div class="parallel">
+                    <div class="p-tech"><h5>Technical Sessions 14–18</h5>(parallel sessions)<span class="venue">Venues: 1123, 1126, 1127, 1129, 1130</span></div>
+                    <div class="p-poster"><h5>Poster Presentation &amp; Exhibition</h5><span class="venue">Venue: Glass Building</span></div></div></td></tr>
+                <tr class="r-break"><td class="time">3:30 – 4:00 PM</td><td>High Tea</td></tr>
+                <tr class="r-val"><td class="time">4:00 – 4:45 PM</td><td class="body"><strong>Valedictory</strong><span class="venue">Venue: 1009</span>
+                    <ul>
+                        <li>4:00–4:15 PM – Brief Report of Conference by Dr. Shanthi Makka (General Chair, ICAITPR-2026, HOD-CSD)</li>
+                        <li>4:15–4:25 PM – Address by Hon’ble Principal, Prof. J.V.R. Ravindra, VCE, Hyderabad</li>
+                        <li>4:25–4:40 PM – Certificate Distribution / Best Paper Award</li>
+                        <li>4:40–4:45 PM – Vote of Thanks by Dr. G. Sreenivasulu (General Chair, ICAITPR-2026, HOD-IT)</li>
+                    </ul></td></tr>
+                <tr class="r-fun"><td class="time">6:00 – 7:30 PM</td><td class="body"><strong>Cultural Programme</strong></td></tr>
+                <tr class="r-fun"><td class="time">7:30 PM onwards</td><td class="body"><strong>Gala Dinner</strong></td></tr>
+            </table></div>
 
-    <table style="width: 100%; border-collapse: collapse; text-align: center; font-family: Arial, sans-serif;">
-      <thead>
-          <tr>
-              <th style="border: 1px solid black; padding: 10px; background-color: #f2f2f2;">Days</th>
-              <th style="border: 1px solid black; padding: 10px; background-color: #f2f2f2;" colspan="2">Morning Session</th>
-              <th style="border: 1px solid black; padding: 10px; background-color: #f2f2f2;" colspan="2">Afternoon Session</th>
-          </tr>
-          <tr>
-              <th style="border: 1px solid black; padding: 10px;"></th>
-              <th style="border: 1px solid black; padding: 10px;">Session-I<br>9:15AM–10:45AM</th>
-              <th style="border: 1px solid black; padding: 10px;">Session-II<br>11:00AM–12:30PM</th>
-              <th style="border: 1px solid black; padding: 10px;">Session-III<br>1:30PM–3:00PM</th>
-              <th style="border: 1px solid black; padding: 10px;">Session-IV<br>3:15PM–5:00PM</th>
-          </tr>
-      </thead>
-      <tbody>
-          <tr>
-              <td style="border: 1px solid black; padding: 10px; font-weight: bold; color: #007bff;">Day one<br>(21 December 2026)</td>
-              <td style="border: 1px solid black; padding: 10px;">Inaugural<br>Keynote-I</td>
-              <td style="border: 1px solid black; padding: 10px;">Tutorial-I by experts from Industry / R & D</td>
-              <td style="border: 1px solid black; padding: 10px;">Tutorial-II by experts from Industry / R & D</td>
-              <td style="border: 1px solid black; padding: 10px;">Parallel Tracks</td>
-          </tr>
-         <tr>
-    <td style="border: 1px solid black; padding: 10px; font-weight: bold; color: #007bff;">Day two<br>(22 December 2026)</td>
-    <td style="border: 1px solid black; padding: 10px;">Keynote-II</td>
-    <td style="border: 1px solid black; padding: 10px;">Parallel Tracks</td>
-    <td style="border: 1px solid black; padding: 10px;" colspan="2">Parallel Tracks</td>
-</tr>
+            <!-- ===== DAY 3 ===== -->
+            <h3 class="day-title">Day 3 – Wednesday, 23rd December 2026</h3>
+            <div class="table-wrap"><table class="sched">
+                <tr class="r-tour"><td class="time">10:00 AM onwards</td><td class="body"><strong>Hyderabad City Tour</strong></td></tr>
+            </table></div>
 
-          <tr>
-              <td style="border: 1px solid black; padding: 10px; font-weight: bold; color: #007bff;">Day three<br>(23 December 2026)</td>
-              <td style="border: 1px solid black; padding: 10px;">Keynote-III</td>
-              <td style="border: 1px solid black; padding: 10px;">Parallel Tracks</td>
-              <td style="border: 1px solid black; padding: 10px;" colspan="2">Keynote-IV / Valedictory</td>
-            </tr>
-      </tbody>
-  </table>
-  <br>  
-  <h2 style="text-align: center; color: blue;">Detailed schedule will be released soon!</h2>
+            <!-- ===== TECHNICAL SESSION PAPER ALLOCATION ===== -->
+            <h3 class="day-title" id="papers">Technical Sessions – Paper Allocation</h3>
+            <div class="table-wrap p-3">
+                <input id="paperSearch" class="form-control search-box" type="search" placeholder="Search your Paper ID (e.g. 244)">
+                <table class="sched">
+                    <thead><tr><th>Day &amp; Time</th><th>Track</th><th>Session</th><th>Venue</th><th>Paper IDs</th></tr></thead>
+                    <tbody id="paperRows"></tbody>
+                </table>
+                <div id="noResult">No session found for this Paper ID.</div>
+            </div>
+        </div>
+    </main>
 
-  
-  </section>
+    <footer class="text-center py-4">
+        <p class="mb-0">&copy; 2026 ICAITPR. All Rights Reserved.</p>
+    </footer>
 
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+    <script>
+        // [day & time, track, session, room, "paper ids"]
+        var M = 'Mon, 21 Dec · ', T = 'Tue, 22 Dec · ';
+        var rows = [
+            [M + '2:00 – 3:15 PM', 1, 1, '1120', '244 553 245 814 363 747 793 737 795 387'],
+            [M + '2:00 – 3:15 PM', 1, 2, '1121', '246 572 287 1069 1286 710 726 1282 723 857'],
+            [M + '2:00 – 3:15 PM', 2, 3, '1122', '896 734 372 1287 3238 3223 834 3245 1640 1083 1629'],
+            [M + '2:00 – 3:15 PM', 4, 4, '1123', '250 1340 1885 3141 1821 324 735 3090 227 3164'],
+            [M + '3:30 – 4:45 PM', 1, 5, '1126', '96 117 1186 99 129 305 1175 1376 582 774'],
+            [M + '3:30 – 4:45 PM', 1, 6, '1127', '641 3192 3162 1111 3180 3214 3194 839 2979 302'],
+            [M + '3:30 – 4:45 PM', 3, 7, '1129', '311 880 752 3040 1364 1331 1333 1204 2952 766'],
+            [M + '3:30 – 4:45 PM', 5, 8, '1130', '1783 3008 1722 1859 1599 1856 3240 216 1066 998'],
+            [T + '11:00 AM – 12:30 PM', 1, 9, '1119', '716 546 315 782 3234 1039 1043 1506 1159 1202 1539'],
+            [T + '11:00 AM – 12:30 PM', 1, 10, '1120', '1562 1528 1771 1827 1830 1836 1864 3006 3143 3147'],
+            [T + '11:00 AM – 12:30 PM', 1, 11, '1121', '1611 1743 3149 3260 3261 3262 3267 3179 3148 1590'],
+            [T + '11:00 AM – 12:30 PM', 4, 12, '1122', '855 656 3276 3277 1825 190 3037 44 1224 1277'],
+            [T + '11:00 AM – 12:30 PM', 3, 13, '1123', '496 625 938 830 1819 1838 830 1469 1346 1707 3157'],
+            [T + '1:30 – 3:30 PM', 1, 14, '1123', '3252 1352 3235 1389 3227 3217 3255 1551 460 1158'],
+            [T + '1:30 – 3:30 PM', 1, 15, '1126', '1078 1266 3150 2963 1578 2991 816 3275 1130 776'],
+            [T + '1:30 – 3:30 PM', 1, 16, '1127', '1631 3281 3275 3278 1676 1381 1461 630 3079 3172'],
+            [T + '1:30 – 3:30 PM', 2, 17, '1129', '1228 846 644 1006 799 2940 1040 3155 856 1509'],
+            [T + '1:30 – 3:30 PM', 5, 18, '1130', '1288 3075 3008 1890 1262 1105 3100 1664 1063 1407 800']
+        ];
+        var tbody = document.getElementById('paperRows');
+        rows.forEach(function (r) {
+            var chips = r[4].split(' ').map(function (id) { return '<span>' + id + '</span>'; }).join('');
+            var tr = document.createElement('tr');
+            tr.innerHTML = '<td class="time">' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] +
+                '</td><td>Room ' + r[3] + '<span class="venue">First Floor, 1st Block</span></td><td class="chips">' + chips + '</td>';
+            tbody.appendChild(tr);
+        });
+        document.getElementById('paperSearch').addEventListener('input', function () {
+            var q = this.value.trim(), shown = 0;
+            tbody.querySelectorAll('tr').forEach(function (tr) {
+                var any = false;
+                tr.querySelectorAll('.chips span').forEach(function (s) {
+                    var hit = q !== '' && s.textContent === q;
+                    s.classList.toggle('hit', hit);
+                    if (hit) any = true;
+                });
+                var show = q === '' || any;
+                tr.style.display = show ? '' : 'none';
+                if (show) shown++;
+            });
+            document.getElementById('noResult').style.display = shown ? 'none' : 'block';
+        });
+    </script>
 </body>
 
 </html>
-
