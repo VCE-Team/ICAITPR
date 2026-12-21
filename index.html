@@ -81,7 +81,29 @@
     #header .logo img { height: 34px !important; }
   }
 </style>
-  
+  <style>
+  @media (min-width: 992px) {
+    #header > div {
+      flex-direction: column !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 10px !important;
+    }
+    #header .navbar {
+      width: 100% !important;
+      display: flex !important;
+      justify-content: center !important;
+    }
+    #header .navbar > ul {
+      width: auto !important;
+      justify-content: center !important;
+      margin: 0 auto !important;
+    }
+    #header .navbar > ul > li:first-child {
+      padding-left: 0 !important;
+    }
+  }
+</style>
 <body>
 
   <!-- ======= Header ======= -->
