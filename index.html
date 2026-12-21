@@ -39,17 +39,48 @@
   </style> -->
 
 <style>
-  #header .logo { gap: 16px; flex-shrink: 0; }
+  /* Header grows to fit and no longer covers the banner */
+  #header {
+    position: sticky !important;
+    top: 0;
+    height: auto !important;
+    padding: 12px 0 !important;
+    background: #001233 !important;
+    z-index: 997;
+  }
+  body { padding-top: 0 !important; }
+  #hero, #main { margin-top: 0 !important; }
+
+  /* Logos on top, menu below, both centred */
+  #header > div {
+    flex-direction: column !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    gap: 12px;
+  }
+  #header .logo {
+    justify-content: center;
+    gap: 40px;
+    margin: 0 !important;
+  }
   #header .logo a { display: flex; align-items: center; }
   #header .logo img {
-    height: 60px !important;
+    height: 90px !important;
     width: auto !important;
     max-height: none !important;
     object-fit: contain;
   }
+  /* Neat white boxes for the college and IEEE logos */
+  #header .logo a:nth-child(-n+2) img {
+    background: #fff;
+    padding: 6px 10px;
+    border-radius: 8px;
+  }
+  #header .navbar ul { justify-content: center; flex-wrap: wrap; }
+
   @media (max-width: 576px) {
-    #header .logo { gap: 8px; }
-    #header .logo img { height: 36px !important; }
+    #header .logo { gap: 10px; }
+    #header .logo img { height: 48px !important; }
   }
 </style>
   
