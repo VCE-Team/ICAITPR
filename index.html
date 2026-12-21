@@ -39,48 +39,46 @@
   </style> -->
 
 <style>
-  /* Header grows to fit and no longer covers the banner */
-  #header {
-    position: sticky !important;
-    top: 0;
-    height: auto !important;
-    padding: 12px 0 !important;
-    background: #001233 !important;
-    z-index: 997;
-  }
-  body { padding-top: 0 !important; }
-  #hero, #main { margin-top: 0 !important; }
+  #header { height: auto !important; padding: 10px 0 !important; }
 
-  /* Logos on top, menu below, both centred */
   #header > div {
-    flex-direction: column !important;
-    justify-content: center !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
     max-width: 100% !important;
-    gap: 12px;
+    padding: 0 12px !important;
   }
+
   #header .logo {
-    justify-content: center;
-    gap: 40px;
+    display: flex !important;
+    flex-wrap: nowrap;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
     margin: 0 !important;
   }
-  #header .logo a { display: flex; align-items: center; }
+  #header .logo a { display: flex; }
   #header .logo img {
-    height: 90px !important;
+    height: clamp(32px, 3.6vw, 56px) !important;
     width: auto !important;
     max-height: none !important;
-    object-fit: contain;
   }
-  /* Neat white boxes for the college and IEEE logos */
-  #header .logo a:nth-child(-n+2) img {
-    background: #fff;
-    padding: 6px 10px;
-    border-radius: 8px;
-  }
-  #header .navbar ul { justify-content: center; flex-wrap: wrap; }
 
-  @media (max-width: 576px) {
-    #header .logo { gap: 10px; }
-    #header .logo img { height: 48px !important; }
+  @media (min-width: 992px) {
+    #header > div { justify-content: center !important; gap: 1.5vw; }
+    #header .navbar { padding: 0 !important; margin: 0 !important; }
+    #header .navbar > ul { display: flex; flex-wrap: nowrap; align-items: center; margin: 0; padding: 0; }
+    #header .navbar > ul > li { padding: 0 0 0 clamp(7px, 0.9vw, 18px) !important; white-space: nowrap; }
+    #header .navbar > ul > li > a {
+      font-size: clamp(11px, 1.05vw, 15px) !important;
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+
+  @media (max-width: 991px) {
+    #header > div { justify-content: space-between !important; }
+    #header .logo img { height: 34px !important; }
   }
 </style>
   
