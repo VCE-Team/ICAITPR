@@ -38,22 +38,37 @@
     @import url('https://fonts.googleapis.com/css2?family=Merienda:wght@500&family=Merriweather:wght@300&display=swap');
   </style> -->
 
+<style>
+  #header .logo { gap: 16px; flex-shrink: 0; }
+  #header .logo a { display: flex; align-items: center; }
+  #header .logo img {
+    height: 60px !important;
+    width: auto !important;
+    max-height: none !important;
+    object-fit: contain;
+  }
+  @media (max-width: 576px) {
+    #header .logo { gap: 8px; }
+    #header .logo img { height: 36px !important; }
+  }
+</style>
+  
 <body>
 
   <!-- ======= Header ======= -->
   <header id="header">
   
-           <div class="logo me-auto" style="display:flex; flex-wrap:nowrap; align-items:center; gap:12px; flex-shrink:0;">
-        <a href="index.html">
-          <img src="assets/img/sponsors/newlogo-vardhaman.jpeg" alt="Vardhaman College of Engineering" style="height:55px; width:auto;">
-        </a>
-        <a href="index.html">
-          <img src="assets/IMG-20261221-WA0003.jpg" alt="IEEE" style="height:55px; width:auto;">
-        </a>
-        <a href="index.html">
-          <img src="assets/img/logo.png" alt="ICAITPR 2026" style="height:55px; width:auto;">
-        </a>
-      </div>
+          <div class="logo d-flex flex-row flex-nowrap align-items-center me-auto">
+  <a href="index.html">
+    <img src="assets/img/sponsors/newlogo-vardhaman.jpeg" alt="Vardhaman College of Engineering">
+  </a>
+  <a href="index.html">
+    <img src="assets/IMG-20261221-WA0003.jpg" alt="IEEE">
+  </a>
+  <a href="index.html">
+    <img src="assets/img/logo.png" alt="ICAITPR">
+  </a>
+</div>
 
       <nav id="navbar" class="navbar">
         <ul>
